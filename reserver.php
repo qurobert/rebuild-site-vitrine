@@ -129,7 +129,7 @@ if ($email !== '') {
         . "{$article['nom']} ($ref), $prix\n\n"
         . "Nous vous rappelons rapidement pour la confirmer. La pièce vous attend ensuite 48 h en boutique, "
         . "paiement sur place.\n\n"
-        . NOM_BOUTIQUE . "\nGalerie Notre-Dame, 42600 Montbrison\n" . TELEPHONE_BOUTIQUE . "\n";
+        . NOM_BOUTIQUE . "\nGalerie Notre-Dame, 8 rue de Notre-Dame, 42600 Montbrison\n" . TELEPHONE_BOUTIQUE . "\n";
     @mail($email, $sujet("Votre réservation $ref chez " . NOM_BOUTIQUE), $corpsClient, $entetes(MAIL_BOUTIQUE), '-f' . MAIL_EXPEDITEUR);
 }
 

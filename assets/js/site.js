@@ -240,3 +240,14 @@
     if (s) obs.observe(s);
   });
 })();
+
+/* « Ouvrir le plan » : Plans sur iPhone / iPad / Mac, Google Maps ailleurs (app si installée). */
+(function () {
+  'use strict';
+  var ua = navigator.userAgent || '';
+  var apple = /iPhone|iPad|iPod|Macintosh/.test(ua) && !/Android/.test(ua);
+  if (!apple) return;
+  document.querySelectorAll('.lien-plan[data-adresse]').forEach(function (a) {
+    a.href = 'https://maps.apple.com/?q=' + encodeURIComponent(a.getAttribute('data-adresse'));
+  });
+})();
