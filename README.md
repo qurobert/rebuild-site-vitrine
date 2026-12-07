@@ -23,14 +23,14 @@ Chercher les crochets `[` dans les fichiers :
 - `index.html` : téléphone.
 - `reserver.php` et `estimer.php` (en haut) : téléphone.
 - `mentions-legales.html` : capital, SIRET, RCS, TVA, président, e-mail.
-- `data/stock.json` : mettre `"exemple": false` et les vraies pièces (le bandeau « Aperçu » disparaît).
+- `data/stock.json` : remplacé à la première publication depuis la caisse (le bandeau « Aperçu » disparaît).
 - `.htaccess` : décommenter les 3 lignes HTTPS quand le certificat est actif.
 
-## Mettre à jour le stock (en attendant le lien avec la caisse)
+## Mettre à jour le stock
 
-Modifier `data/stock.json` directement sur GitHub (icône crayon), puis « Commit changes ». Hostinger redéploie tout seul si le déploiement automatique est activé.
+Depuis la caisse, écran **Site vitrine** : « Mettre en ligne » une pièce (prix de vente, état, passeport, photo), puis **Publier sur le site**. La caisse écrit `data/stock.json` et `data/photos/`, commite et pousse ; Hostinger redéploie tout seul. Une pièce vendue en caisse disparaît à la publication suivante. Ne plus modifier `data/stock.json` à la main : la publication suivante l'écrase.
 
-Pour chaque pièce : `statut` vaut `disponible`, `reserve` (bouton Réserver désactivé) ou `vendu` (la pièce disparaît). `photo` peut pointer vers `assets/img/stock/RIC-0118.jpg`.
+Références publiques : `RB-A0012` (pièce), `RB-M0003` (PC monté). Lien direct pour un QR code : `https://rebuildinfo.com/#RB-A0012`.
 
 **Jamais** de prix d'achat, de nom de vendeur ou de numéro de série complet dans ce fichier : il est public.
 
@@ -50,4 +50,4 @@ Le client choisit le type de matériel, son modèle et son état : le navigateur
 
 ## Prévu ensuite (V1)
 
-Export automatique du stock depuis la caisse vers `data/stock.json`.
+Fait : export du stock depuis la caisse (écran Site vitrine).

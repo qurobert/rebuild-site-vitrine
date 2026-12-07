@@ -113,7 +113,7 @@ $corpsBoutique = "Nouvelle demande de réservation 48 h\n\n"
     . 'E-mail : ' . ($email ?: 'non renseigné') . "\n\n"
     . "A faire :\n"
     . "1. Rappeler le client pour confirmer.\n"
-    . "2. Passer la pièce en \"reserve\" dans data/stock.json (puis en \"vendu\" ou \"disponible\").\n"
+    . "2. Dans la caisse, écran Site vitrine : bouton Réserver sur $ref, puis Publier sur le site.\n"
     . "Réservation valable jusqu'au $jusqua.\n\n"
     . "Pensez à supprimer ce mail après 30 jours (engagement de la page Confidentialité).\n";
 
