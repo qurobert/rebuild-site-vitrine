@@ -145,6 +145,9 @@ h1,h2,h3{font-family:var(--titre);font-weight:800;letter-spacing:-0.01em;margin:
 .metier .num{margin:0;font-family:var(--titre);font-weight:800;font-size:13px;letter-spacing:.18em;color:var(--vert)}
 .metier p{margin:10px 0 0;font-size:15px;line-height:1.55;color:var(--gris)}
 .deux{display:flex;flex-wrap:wrap;gap:40px;align-items:flex-start}
+.reparation-intro{gap:16px 48px;margin-top:18px}
+.reparation-intro>*{flex:1 1 320px;margin:0}
+.reparation-intro .liste-coches{margin:0}
 .deux>*{flex:1 1 380px;min-width:0}
 .liste-coches{list-style:none;padding:0;margin:20px 0 0;display:flex;flex-direction:column;gap:12px}
 .liste-coches li{display:flex;gap:10px;align-items:flex-start}

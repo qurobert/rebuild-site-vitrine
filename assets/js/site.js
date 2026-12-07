@@ -225,20 +225,38 @@
   window.addEventListener('scroll', ombre, { passive: true });
   ombre();
 
-  if (!('IntersectionObserver' in window)) return;
-  var liens = {};
-  nav.querySelectorAll('a[href^="#"]:not(.nav-cta)').forEach(function (a) { liens[a.getAttribute('href').slice(1)] = a; });
-  var visibles = {};
-  var obs = new IntersectionObserver(function (entrees) {
-    entrees.forEach(function (en) { visibles[en.target.id] = en.isIntersecting; });
-    var actif = null;
-    Object.keys(liens).forEach(function (id) { if (!actif && visibles[id]) actif = id; });
-    Object.keys(liens).forEach(function (id) { liens[id].classList.toggle('actif', id === actif); });
-  }, { rootMargin: '-40% 0px -55% 0px' });
-  Object.keys(liens).forEach(function (id) {
-    var s = document.getElementById(id);
-    if (s) obs.observe(s);
+  var liens = [];
+  nav.querySelectorAll('a[href^="#"]:not(.nav-cta)').forEach(function (a) {
+    var s = document.getElementById(a.getAttribute('href').slice(1));
+    if (s) liens.push({ lien: a, section: s });
   });
+  if (!liens.length) return;
+  var force = null, forceJusqua = 0;
+  function marquer(a) { liens.forEach(function (l) { l.lien.classList.toggle('actif', l.lien === a); }); }
+  // Rubrique en cours : la dernière dont le haut a passé le premier tiers de l'écran.
+  function calculer() {
+    if (force && Date.now() < forceJusqua) { marquer(force); return; }
+    force = null;
+    var ligne = window.innerHeight * 0.33, actif = null;
+    liens.forEach(function (l) {
+      var r = l.section.getBoundingClientRect();
+      if (r.top <= ligne && r.bottom > 90) actif = l.lien;
+    });
+    var bas = window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 4;
+    if (bas) actif = liens[liens.length - 1].lien;
+    marquer(actif);
+  }
+  // Au clic, on garde la rubrique cliquée pendant le défilement animé.
+  liens.forEach(function (l) {
+    l.lien.addEventListener('click', function () { force = l.lien; forceJusqua = Date.now() + 1200; marquer(l.lien); });
+  });
+  var attente = false;
+  window.addEventListener('scroll', function () {
+    if (attente) return; attente = true;
+    requestAnimationFrame(function () { attente = false; calculer(); });
+  }, { passive: true });
+  window.addEventListener('resize', calculer);
+  calculer();
 })();
 
 /* « Ouvrir le plan » : Plans sur iPhone / iPad / Mac, Google Maps ailleurs (app si installée). */
