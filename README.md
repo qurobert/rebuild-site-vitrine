@@ -18,7 +18,7 @@ Site **statique** (HTML, CSS, JavaScript) + un petit script **PHP** pour la rés
 ## À compléter avant l'ouverture
 
 Chercher les crochets `[` dans les fichiers :
-- `index.html` : n° et rue, horaires, téléphone.
+- `index.html` : téléphone.
 - `reserver.php` (en haut) : adresse mail de la boutique, téléphone.
 - `mentions-legales.html` : capital, SIRET, RCS, TVA, président, e-mail.
 - `data/stock.json` : mettre `"exemple": false` et les vraies pièces (le bandeau « Aperçu » disparaît).
