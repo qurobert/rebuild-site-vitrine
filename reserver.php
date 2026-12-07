@@ -6,8 +6,8 @@
  *
  * A RÉGLER une fois le domaine et la boîte mail créés chez Hostinger :
  */
-const MAIL_BOUTIQUE = 'contact@VOTRE-DOMAINE.fr';   // boîte qui reçoit les réservations
-const MAIL_EXPEDITEUR = 'contact@VOTRE-DOMAINE.fr'; // doit être une adresse du domaine hébergé chez Hostinger
+const MAIL_BOUTIQUE = 'contact@rebuildinfo.com';   // boîte qui reçoit les réservations
+const MAIL_EXPEDITEUR = 'contact@rebuildinfo.com'; // doit être une adresse du domaine hébergé chez Hostinger
 const NOM_BOUTIQUE = 'Rebuild Info.C';
 const TELEPHONE_BOUTIQUE = '[TÉLÉPHONE]';
 

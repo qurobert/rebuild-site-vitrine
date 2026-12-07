@@ -194,3 +194,49 @@
 
   window.addEventListener('hashchange', depuisLeLien);
 })();
+
+/* En-tête : menu mobile, ombre au défilement, rubrique en cours surlignée */
+(function () {
+  'use strict';
+  var entete = document.querySelector('.entete');
+  var bouton = document.querySelector('.burger');
+  var nav = document.getElementById('menu');
+  if (!entete || !bouton || !nav) return;
+
+  function basculer(ouvrir) {
+    entete.classList.toggle('ouvert', ouvrir);
+    bouton.setAttribute('aria-expanded', ouvrir ? 'true' : 'false');
+    bouton.setAttribute('aria-label', ouvrir ? 'Fermer le menu' : 'Ouvrir le menu');
+  }
+  bouton.addEventListener('click', function () {
+    basculer(bouton.getAttribute('aria-expanded') !== 'true');
+  });
+  nav.addEventListener('click', function (e) {
+    if (e.target.closest('a')) basculer(false);
+  });
+  document.addEventListener('keydown', function (e) {
+    if (e.key === 'Escape' && entete.classList.contains('ouvert')) { basculer(false); bouton.focus(); }
+  });
+  document.addEventListener('click', function (e) {
+    if (entete.classList.contains('ouvert') && !entete.contains(e.target)) basculer(false);
+  });
+
+  function ombre() { entete.classList.toggle('defile', window.scrollY > 8); }
+  window.addEventListener('scroll', ombre, { passive: true });
+  ombre();
+
+  if (!('IntersectionObserver' in window)) return;
+  var liens = {};
+  nav.querySelectorAll('a[href^="#"]:not(.nav-cta)').forEach(function (a) { liens[a.getAttribute('href').slice(1)] = a; });
+  var visibles = {};
+  var obs = new IntersectionObserver(function (entrees) {
+    entrees.forEach(function (en) { visibles[en.target.id] = en.isIntersecting; });
+    var actif = null;
+    Object.keys(liens).forEach(function (id) { if (!actif && visibles[id]) actif = id; });
+    Object.keys(liens).forEach(function (id) { liens[id].classList.toggle('actif', id === actif); });
+  }, { rootMargin: '-40% 0px -55% 0px' });
+  Object.keys(liens).forEach(function (id) {
+    var s = document.getElementById(id);
+    if (s) obs.observe(s);
+  });
+})();

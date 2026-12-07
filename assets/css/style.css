@@ -41,18 +41,63 @@ h1,h2,h3{font-family:var(--titre);font-weight:800;letter-spacing:-0.01em;margin:
 
 /* Bandeau + en-tête */
 .bandeau{background:var(--vert);color:var(--papier);font-size:13px}
-.bandeau .conteneur{display:flex;flex-wrap:wrap;gap:6px 24px;justify-content:space-between;align-items:center;padding-top:8px;padding-bottom:8px}
-.bandeau strong{font-family:var(--titre);font-weight:700;letter-spacing:.12em;text-transform:uppercase;font-size:12px}
+.bandeau .conteneur{display:flex;gap:6px 24px;justify-content:space-between;align-items:center;padding-top:8px;padding-bottom:8px}
+.bandeau-statut{display:inline-flex;align-items:center;gap:8px;font-family:var(--titre);font-weight:700;letter-spacing:.12em;text-transform:uppercase;font-size:11.5px;white-space:nowrap}
+.pastille{width:7px;height:7px;border-radius:50%;background:#9FD4AE;box-shadow:0 0 0 3px rgba(159,212,174,.25)}
 .bandeau a{color:var(--papier)}
-.entete{border-bottom:1px solid var(--trait);background:var(--papier);position:sticky;top:0;z-index:20}
-.entete .conteneur{display:flex;flex-wrap:wrap;gap:12px 32px;align-items:center;justify-content:space-between;padding-top:12px;padding-bottom:12px}
-.logo{display:flex;align-items:center;gap:12px;text-decoration:none;color:var(--encre)}
-.logo img{height:52px;width:auto;display:block}
-.logo-texte{font-family:var(--titre);font-weight:800;font-size:20px;line-height:1;letter-spacing:.02em}
-.logo-texte span{display:block;color:var(--vert);font-size:22px}
-.nav{display:flex;flex-wrap:wrap;gap:4px 24px;font-weight:500;font-size:15px}
-.nav a{color:var(--encre);text-decoration:none;padding:10px 0}
-.nav a:hover{color:var(--vert);text-decoration:underline;text-underline-offset:6px}
+
+.entete{position:sticky;top:0;z-index:30;background:rgba(242,240,234,.88);-webkit-backdrop-filter:saturate(1.4) blur(12px);backdrop-filter:saturate(1.4) blur(12px);border-bottom:1px solid transparent;transition:border-color .2s,box-shadow .2s}
+.entete.defile{border-bottom-color:var(--trait);box-shadow:0 6px 24px -18px rgba(24,32,27,.45)}
+.entete-barre{display:flex;align-items:center;gap:24px;min-height:76px}
+.logo{display:flex;align-items:center;gap:12px;text-decoration:none;color:var(--encre);margin-right:auto;flex:none}
+.logo img{height:48px;width:auto;display:block}
+.logo-texte{font-family:var(--titre);font-weight:800;font-size:19px;line-height:1;letter-spacing:.02em}
+.logo-texte span{display:block;color:var(--vert);font-size:21px}
+
+/* Navigation : capsule sur grand écran */
+.nav{display:flex;align-items:center;gap:2px;padding:5px;background:var(--carte);border:1px solid var(--trait);border-radius:999px;font-weight:500;font-size:15px}
+.nav a{position:relative;display:inline-flex;align-items:center;gap:8px;color:var(--encre);text-decoration:none;padding:9px 16px;border-radius:999px;white-space:nowrap;transition:background .15s,color .15s}
+.nav a svg{display:none}
+.nav a:hover{background:var(--vert-pale);color:var(--vert-fonce)}
+.nav a.actif{background:var(--vert);color:var(--blanc)}
+.nav .nav-cta{display:none}
+.entete-cta{flex:none;min-height:46px;border-radius:999px;padding:0 20px}
+.burger{display:none}
+
+@media (max-width:1020px){
+  .entete-cta{display:none}
+}
+
+/* Mobile : barre compacte + menu déroulant */
+@media (max-width:760px){
+  .bandeau .conteneur{justify-content:center;padding-top:7px;padding-bottom:7px}
+  .bandeau-adresse{display:none}
+  .entete-barre{min-height:64px;gap:12px}
+  .logo img{height:40px}
+  .logo-texte{font-size:16px} .logo-texte span{font-size:18px}
+  .burger{display:inline-flex;align-items:center;gap:10px;min-height:44px;padding:0 16px 0 14px;border-radius:999px;border:1.5px solid var(--vert);background:var(--carte);color:var(--vert);font:600 15px var(--texte);cursor:pointer}
+  .burger[aria-expanded="true"]{background:var(--vert);color:var(--blanc)}
+  .burger-barres{position:relative;width:18px;height:12px}
+  .burger-barres span{position:absolute;left:0;width:100%;height:2px;border-radius:2px;background:currentColor;transition:transform .25s,opacity .2s,top .25s}
+  .burger-barres span:nth-child(1){top:0} .burger-barres span:nth-child(2){top:5px} .burger-barres span:nth-child(3){top:10px}
+  .burger[aria-expanded="true"] .burger-barres span:nth-child(1){top:5px;transform:rotate(45deg)}
+  .burger[aria-expanded="true"] .burger-barres span:nth-child(2){opacity:0}
+  .burger[aria-expanded="true"] .burger-barres span:nth-child(3){top:5px;transform:rotate(-45deg)}
+
+  .nav{position:absolute;left:12px;right:12px;top:calc(100% + 8px);flex-direction:column;align-items:stretch;gap:4px;padding:10px;border-radius:18px;background:var(--carte);box-shadow:0 18px 40px -16px rgba(24,32,27,.35);font-size:17px;
+       visibility:hidden;opacity:0;transform:translateY(-8px);transition:opacity .2s,transform .2s,visibility 0s .2s}
+  .entete.ouvert .nav{visibility:visible;opacity:1;transform:none;transition:opacity .2s,transform .2s}
+  .nav a{padding:14px 14px;border-radius:12px;gap:14px}
+  .nav a svg{display:block;flex:none;color:var(--vert)}
+  .nav a::after{content:"";margin-left:auto;width:8px;height:8px;border-top:2px solid var(--trait-fort);border-right:2px solid var(--trait-fort);transform:rotate(45deg)}
+  .nav a.actif{background:var(--vert-pale);color:var(--vert-fonce)}
+  .nav .nav-cta{display:flex;justify-content:center;margin-top:6px;min-height:52px;border-radius:12px;color:var(--blanc)}
+  .nav .nav-cta::after{display:none}
+  .nav .nav-cta:hover{background:var(--vert-fonce);color:var(--blanc)}
+}
+@media (max-width:360px){
+  .logo-texte{display:none}
+}
 
 /* Accueil */
 .hero{position:relative;overflow:hidden}
@@ -153,12 +198,11 @@ dialog::backdrop{background:rgba(24,32,27,.55)}
 .page-texte h2{font-size:20px;margin:28px 0 8px}
 
 @media (max-width:640px){
-  .entete{position:static}
-  .logo img{height:44px}
-  .entete .btn{display:none}
-  .nav{gap:0 18px}
   .hero .conteneur{padding-top:40px}
   .infos{grid-template-columns:1fr;gap:2px 0}
   .infos dd{margin-bottom:10px}
 }
 @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+
+/* Les ancres ne passent pas sous l'en-tête collant */
+section[id]{scroll-margin-top:84px}
