@@ -18,6 +18,7 @@
   --rayon:10px; --max:1200px;
 }
 *{box-sizing:border-box}
+[hidden]{display:none!important}
 html{scroll-behavior:smooth}
 body{margin:0;background:var(--papier);color:var(--encre);font-family:var(--texte);font-size:16px;line-height:1.5}
 img{max-width:100%;height:auto}
@@ -206,3 +207,40 @@ dialog::backdrop{background:rgba(24,32,27,.55)}
 
 /* Les ancres ne passent pas sous l'en-tête collant */
 section[id]{scroll-margin-top:84px}
+
+/* Estimation de reprise */
+.estimateur{background:var(--blanc);display:flex;flex-direction:column;gap:18px}
+.estimateur .surtitre{margin:0}
+.est-titre{font-size:22px;line-height:1.2;margin:-8px 0 0}
+.estimateur .avertissement{margin:0}
+.est-etape{border:0;margin:0;padding:0;display:flex;flex-direction:column;gap:8px;min-width:0}
+.est-label{display:flex;align-items:center;gap:10px;font-weight:600;font-size:15px;padding:0}
+.est-num{flex:none;display:inline-grid;place-items:center;width:24px;height:24px;border-radius:50%;background:var(--vert);color:var(--blanc);font:700 13px var(--titre)}
+.est-champ{width:100%;min-height:48px;border:1.5px solid var(--trait-fort);border-radius:var(--rayon);padding:0 14px;font:400 16px var(--texte);background:var(--carte);color:var(--encre)}
+.est-champ:focus{border-color:var(--vert);outline:none;box-shadow:0 0 0 3px var(--vert-pale)}
+.est-aide{margin:0;font-size:13px;color:var(--gris);line-height:1.45}
+.est-aide:empty{display:none}
+.est-lien{align-self:flex-start;background:none;border:0;padding:4px 0;color:var(--vert);font:600 14px var(--texte);text-decoration:underline;text-underline-offset:3px;cursor:pointer}
+.est-gammes{border:0;margin:0;padding:0;display:flex;flex-direction:column;gap:8px}
+.est-gammes legend{padding:0;margin-bottom:8px}
+#est-liste-gammes{display:flex;flex-direction:column;gap:8px}
+.choix{position:relative;display:flex;gap:12px;align-items:flex-start;padding:12px 14px;border:1.5px solid var(--trait);border-radius:12px;background:var(--carte);cursor:pointer;transition:border-color .15s,background .15s}
+.choix:hover{border-color:var(--trait-fort)}
+.choix input{flex:none;width:18px;height:18px;margin:2px 0 0;accent-color:var(--vert)}
+.choix:has(input:checked){border-color:var(--vert);background:var(--vert-pale)}
+.choix strong{display:block;font-weight:600;font-size:15px}
+.choix span span{display:block;font-size:13px;color:var(--gris);margin-top:1px}
+.est-etats{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+.est-resultat{padding:18px;border-radius:14px;background:var(--vert);color:var(--papier)}
+.est-prix{margin:0;font:800 clamp(24px,5vw,30px)/1.15 var(--titre)}
+.est-resultat .est-aide{color:var(--vert-texte-clair);margin-top:6px}
+.est-actions{display:flex;flex-wrap:wrap;gap:10px}
+.est-actions .btn{flex:1 1 220px}
+.est-note{margin:0;font-size:12px;color:var(--gris);line-height:1.5}
+.formulaire textarea,.formulaire select,.formulaire input[type=file]{border:1.5px solid var(--trait-fort);border-radius:var(--rayon);padding:12px 14px;font:400 16px var(--texte);background:var(--blanc);color:var(--encre)}
+.formulaire select{min-height:48px;padding:0 14px}
+.formulaire textarea{resize:vertical;min-height:84px}
+.formulaire input[type=file]{padding:10px;font-size:14px;background:var(--vert-fonce);color:var(--papier);border-color:#4E7A5F}
+#dlg-estimation h2{font-size:22px;line-height:1.2;margin:8px 50px 0 0}
+#dlg-estimation .dlg{overflow:auto}
+@media (max-width:420px){ .est-etats{grid-template-columns:1fr} }

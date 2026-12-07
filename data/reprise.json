@@ -1,0 +1,503 @@
+{
+ "exemple": true,
+ "mis_a_jour": "2026-12-07",
+ "etats": [
+  {
+   "code": "comme_neuf",
+   "libelle": "Comme neuf",
+   "detail": "Aucune trace d'usage, complet (boîte, accessoires)"
+  },
+  {
+   "code": "bon_etat",
+   "libelle": "Bon état",
+   "detail": "Fonctionne parfaitement, légères traces d'usage"
+  },
+  {
+   "code": "use",
+   "libelle": "Usé",
+   "detail": "Fonctionne, mais rayures, chocs ou pièce d'usure à changer"
+  },
+  {
+   "code": "panne",
+   "libelle": "En panne ou pour pièces",
+   "detail": "Ne démarre pas ou défaut connu"
+  }
+ ],
+ "modeles": [
+  {
+   "categorie": "Carte Graphique (GPU)",
+   "modele": "RTX 3060 12 Go",
+   "prix": {
+    "comme_neuf": [
+     145,
+     180
+    ],
+    "bon_etat": [
+     135,
+     160
+    ],
+    "use": [
+     95,
+     115
+    ],
+    "panne": [
+     30,
+     40
+    ]
+   }
+  },
+  {
+   "categorie": "Carte Graphique (GPU)",
+   "modele": "RTX 2060 6 Go",
+   "prix": {
+    "comme_neuf": [
+     100,
+     125
+    ],
+    "bon_etat": [
+     90,
+     110
+    ],
+    "use": [
+     65,
+     80
+    ],
+    "panne": [
+     20,
+     30
+    ]
+   }
+  },
+  {
+   "categorie": "Carte Graphique (GPU)",
+   "modele": "RX 6600 8 Go",
+   "prix": {
+    "comme_neuf": [
+     110,
+     135
+    ],
+    "bon_etat": [
+     100,
+     120
+    ],
+    "use": [
+     70,
+     85
+    ],
+    "panne": [
+     25,
+     30
+    ]
+   }
+  },
+  {
+   "categorie": "Carte Graphique (GPU)",
+   "modele": "GTX 1660 Super",
+   "prix": {
+    "comme_neuf": [
+     70,
+     90
+    ],
+    "bon_etat": [
+     65,
+     80
+    ],
+    "use": [
+     45,
+     60
+    ],
+    "panne": [
+     15,
+     20
+    ]
+   }
+  },
+  {
+   "categorie": "Processeur (CPU)",
+   "modele": "Ryzen 5 5600",
+   "prix": {
+    "comme_neuf": [
+     50,
+     65
+    ],
+    "bon_etat": [
+     45,
+     55
+    ],
+    "use": [
+     30,
+     40
+    ],
+    "panne": [
+     10,
+     15
+    ]
+   }
+  },
+  {
+   "categorie": "Processeur (CPU)",
+   "modele": "Core i5-10400F",
+   "prix": {
+    "comme_neuf": [
+     40,
+     50
+    ],
+    "bon_etat": [
+     35,
+     45
+    ],
+    "use": [
+     25,
+     35
+    ],
+    "panne": [
+     5,
+     15
+    ]
+   }
+  },
+  {
+   "categorie": "PC Portable",
+   "modele": "Dell Latitude 5420 i5",
+   "prix": {
+    "comme_neuf": [
+     165,
+     200
+    ],
+    "bon_etat": [
+     150,
+     180
+    ],
+    "use": [
+     105,
+     130
+    ],
+    "panne": [
+     35,
+     45
+    ]
+   }
+  },
+  {
+   "categorie": "PC Portable",
+   "modele": "Lenovo ThinkPad T480 i5",
+   "prix": {
+    "comme_neuf": [
+     110,
+     135
+    ],
+    "bon_etat": [
+     100,
+     120
+    ],
+    "use": [
+     70,
+     85
+    ],
+    "panne": [
+     25,
+     30
+    ]
+   }
+  },
+  {
+   "categorie": "MacBook / Apple",
+   "modele": "MacBook Air M1 8/256",
+   "prix": {
+    "comme_neuf": [
+     355,
+     420
+    ],
+    "bon_etat": [
+     320,
+     380
+    ],
+    "use": [
+     225,
+     270
+    ],
+    "panne": [
+     80,
+     95
+    ]
+   }
+  },
+  {
+   "categorie": "Écran",
+   "modele": "Écran 24\" Full HD 75 Hz",
+   "prix": {
+    "comme_neuf": [
+     30,
+     40
+    ],
+    "bon_etat": [
+     25,
+     35
+    ],
+    "use": [
+     20,
+     25
+    ],
+    "panne": [
+     5,
+     10
+    ]
+   }
+  }
+ ],
+ "gammes": [
+  {
+   "categorie": "Carte Graphique (GPU)",
+   "gamme": "Entrée de gamme",
+   "exemples": "GT 1030, GTX 1050, RX 550",
+   "prix": {
+    "comme_neuf": [
+     10,
+     45
+    ],
+    "bon_etat": [
+     10,
+     40
+    ],
+    "use": [
+     5,
+     30
+    ],
+    "panne": [
+     0,
+     10
+    ]
+   }
+  },
+  {
+   "categorie": "Carte Graphique (GPU)",
+   "gamme": "Milieu de gamme",
+   "exemples": "GTX 1660, RX 6600, RTX 2060",
+   "prix": {
+    "comme_neuf": [
+     75,
+     155
+    ],
+    "bon_etat": [
+     70,
+     140
+    ],
+    "use": [
+     45,
+     100
+    ],
+    "panne": [
+     15,
+     35
+    ]
+   }
+  },
+  {
+   "categorie": "Carte Graphique (GPU)",
+   "gamme": "Haut de gamme",
+   "exemples": "RTX 3070, RX 6800, RTX 4070",
+   "prix": {
+    "comme_neuf": [
+     195,
+     390
+    ],
+    "bon_etat": [
+     180,
+     350
+    ],
+    "use": [
+     125,
+     245
+    ],
+    "panne": [
+     45,
+     90
+    ]
+   }
+  },
+  {
+   "categorie": "PC Portable",
+   "gamme": "Bureautique ancien (plus de 6 ans)",
+   "exemples": "Core i3/i5 4e à 7e génération",
+   "prix": {
+    "comme_neuf": [
+     30,
+     90
+    ],
+    "bon_etat": [
+     30,
+     80
+    ],
+    "use": [
+     20,
+     60
+    ],
+    "panne": [
+     5,
+     20
+    ]
+   }
+  },
+  {
+   "categorie": "PC Portable",
+   "gamme": "Bureautique récent (moins de 6 ans)",
+   "exemples": "Latitude, ThinkPad, EliteBook",
+   "prix": {
+    "comme_neuf": [
+     95,
+     225
+    ],
+    "bon_etat": [
+     90,
+     200
+    ],
+    "use": [
+     60,
+     140
+    ],
+    "panne": [
+     20,
+     50
+    ]
+   }
+  },
+  {
+   "categorie": "PC Portable",
+   "gamme": "Gamer",
+   "exemples": "RTX 3050 et plus",
+   "prix": {
+    "comme_neuf": [
+     220,
+     500
+    ],
+    "bon_etat": [
+     200,
+     450
+    ],
+    "use": [
+     140,
+     315
+    ],
+    "panne": [
+     50,
+     115
+    ]
+   }
+  },
+  {
+   "categorie": "Processeur (CPU)",
+   "gamme": "Ancienne génération",
+   "exemples": "Intel 4e à 7e gén., Ryzen 1000",
+   "prix": {
+    "comme_neuf": [
+     5,
+     30
+    ],
+    "bon_etat": [
+     5,
+     25
+    ],
+    "use": [
+     0,
+     20
+    ],
+    "panne": [
+     0,
+     10
+    ]
+   }
+  },
+  {
+   "categorie": "Processeur (CPU)",
+   "gamme": "Récent",
+   "exemples": "Ryzen 5000, Intel 10e gén. et plus",
+   "prix": {
+    "comme_neuf": [
+     35,
+     135
+    ],
+    "bon_etat": [
+     35,
+     120
+    ],
+    "use": [
+     20,
+     85
+    ],
+    "panne": [
+     5,
+     30
+    ]
+   }
+  },
+  {
+   "categorie": "PC Gamer (Assemblé)",
+   "gamme": "Tour gamer complète",
+   "exemples": "Selon carte graphique et processeur",
+   "prix": {
+    "comme_neuf": [
+     165,
+     660
+    ],
+    "bon_etat": [
+     150,
+     600
+    ],
+    "use": [
+     105,
+     420
+    ],
+    "panne": [
+     35,
+     150
+    ]
+   }
+  },
+  {
+   "categorie": "Écran",
+   "gamme": "Écran bureautique",
+   "exemples": "22 à 24 pouces Full HD",
+   "prix": {
+    "comme_neuf": [
+     15,
+     45
+    ],
+    "bon_etat": [
+     15,
+     40
+    ],
+    "use": [
+     10,
+     30
+    ],
+    "panne": [
+     0,
+     10
+    ]
+   }
+  },
+  {
+   "categorie": "Écran",
+   "gamme": "Écran gamer",
+   "exemples": "144 Hz et plus, 27 pouces",
+   "prix": {
+    "comme_neuf": [
+     55,
+     165
+    ],
+    "bon_etat": [
+     50,
+     150
+    ],
+    "use": [
+     35,
+     105
+    ],
+    "panne": [
+     10,
+     40
+    ]
+   }
+  }
+ ]
+}

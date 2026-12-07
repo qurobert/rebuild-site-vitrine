@@ -251,3 +251,219 @@
     a.href = 'https://maps.apple.com/?q=' + encodeURIComponent(a.getAttribute('data-adresse'));
   });
 })();
+
+/* Estimation de reprise : lit data/reprise.json (fourchettes publiées depuis la caisse),
+   puis demande d'estimation précise envoyée à estimer.php. */
+(function () {
+  'use strict';
+  var bloc = document.getElementById('estimateur');
+  if (!bloc) return;
+
+  var selCat = document.getElementById('est-cat');
+  var blocModele = document.getElementById('est-bloc-modele');
+  var champModele = document.getElementById('est-modele');
+  var liste = document.getElementById('est-modeles');
+  var aideModele = document.getElementById('est-aide-modele');
+  var btnPasTrouve = document.getElementById('est-pas-trouve');
+  var blocGammes = document.getElementById('est-gammes');
+  var listeGammes = document.getElementById('est-liste-gammes');
+  var blocEtat = document.getElementById('est-bloc-etat');
+  var etatsEl = document.getElementById('est-etats');
+  var resultat = document.getElementById('est-resultat');
+  var prixEl = document.getElementById('est-prix');
+  var precision = document.getElementById('est-precision');
+
+  var dlg = document.getElementById('dlg-estimation');
+  var form = document.getElementById('form-estimation');
+  var msg = document.getElementById('est-message');
+  var btnEnvoyer = document.getElementById('est-envoyer');
+
+  var donnees = { etats: [], modeles: [], gammes: [] };
+  var choix = { modele: null, gamme: null, etat: null };
+
+  function norm(t) { return String(t || '').toLowerCase().replace(/\s+/g, ' ').trim(); }
+  function libelleEtat(code) {
+    var e = donnees.etats.filter(function (x) { return x.code === code; })[0];
+    return e ? e.libelle : '';
+  }
+
+  function radio(nom, valeur, titre, detail) {
+    var lab = document.createElement('label');
+    lab.className = 'choix';
+    var inp = document.createElement('input');
+    inp.type = 'radio'; inp.name = nom; inp.value = valeur;
+    var txt = document.createElement('span');
+    var t = document.createElement('strong'); t.textContent = titre;
+    txt.appendChild(t);
+    if (detail) { var d = document.createElement('span'); d.textContent = detail; txt.appendChild(d); }
+    lab.appendChild(inp); lab.appendChild(txt);
+    return lab;
+  }
+
+  function categories() {
+    var vues = {};
+    donnees.modeles.concat(donnees.gammes).forEach(function (x) { vues[x.categorie] = true; });
+    return Object.keys(vues).sort(function (a, b) { return a.localeCompare(b, 'fr'); });
+  }
+
+  function remplirCategories() {
+    categories().forEach(function (c) {
+      var o = document.createElement('option'); o.value = c; o.textContent = c; selCat.appendChild(o);
+    });
+    var autre = document.createElement('option');
+    autre.value = '__autre'; autre.textContent = 'Autre matériel'; selCat.appendChild(autre);
+  }
+
+  function remplirEtats() {
+    var sel = document.getElementById('est-f-etat');
+    donnees.etats.forEach(function (e) {
+      etatsEl.appendChild(radio('est-etat', e.code, e.libelle, e.detail));
+      var o = document.createElement('option'); o.value = e.code; o.textContent = e.libelle; sel.appendChild(o);
+    });
+  }
+
+  function surCategorie() {
+    var cat = selCat.value;
+    choix = { modele: null, gamme: null, etat: choix.etat };
+    champModele.value = '';
+    liste.textContent = '';
+    listeGammes.textContent = '';
+    aideModele.textContent = '';
+    blocGammes.hidden = true;
+    blocModele.hidden = !cat || cat === '__autre';
+    if (!cat || cat === '__autre') { majResultat(); return; }
+
+    var modeles = donnees.modeles.filter(function (m) { return m.categorie === cat; });
+    modeles.forEach(function (m) {
+      var o = document.createElement('option'); o.value = m.modele; liste.appendChild(o);
+    });
+    donnees.gammes.filter(function (g) { return g.categorie === cat; }).forEach(function (g, i) {
+      listeGammes.appendChild(radio('est-gamme', String(i), g.gamme, g.exemples ? 'Ex. ' + g.exemples : ''));
+    });
+    champModele.hidden = modeles.length === 0;
+    btnPasTrouve.hidden = modeles.length === 0 || listeGammes.children.length === 0;
+    if (!modeles.length) montrerGammes();
+    majResultat();
+  }
+
+  function gammesDeLaCategorie() {
+    return donnees.gammes.filter(function (g) { return g.categorie === selCat.value; });
+  }
+
+  function montrerGammes() {
+    blocGammes.hidden = false;
+    btnPasTrouve.hidden = true;
+    if (!listeGammes.children.length) {
+      aideModele.textContent = 'Pas encore de fourchette pour ce type de matériel : demandez une estimation précise, c’est gratuit.';
+    }
+  }
+
+  function surModele() {
+    var saisi = norm(champModele.value);
+    choix.modele = donnees.modeles.filter(function (m) {
+      return m.categorie === selCat.value && norm(m.modele) === saisi;
+    })[0] || null;
+    if (choix.modele) {
+      choix.gamme = null;
+      blocGammes.querySelectorAll('input').forEach(function (i) { i.checked = false; });
+      aideModele.textContent = '';
+    } else if (saisi.length >= 3) {
+      aideModele.textContent = 'Ce modèle n’est pas encore dans notre base. Choisissez sa gamme, ou demandez une estimation précise.';
+      montrerGammes();
+    } else {
+      aideModele.textContent = '';
+    }
+    majResultat();
+  }
+
+  function eurosTxt(n) { return n.toLocaleString('fr-FR') + ' €'; }
+
+  function majResultat() {
+    var source = choix.modele || choix.gamme;
+    blocEtat.hidden = !source;
+    if (!source || !choix.etat || !source.prix || !source.prix[choix.etat]) { resultat.hidden = true; return; }
+    var f = source.prix[choix.etat];
+    resultat.hidden = false;
+    if (f[1] <= 5) {
+      prixEl.textContent = 'Reprise symbolique';
+      precision.textContent = 'On peut le recycler gratuitement, ou vous faire une offre après test s’il contient des pièces utiles.';
+    } else {
+      prixEl.textContent = f[0] === f[1] ? 'Environ ' + eurosTxt(f[0]) : 'Entre ' + eurosTxt(f[0]) + ' et ' + eurosTxt(f[1]);
+      precision.textContent = choix.modele
+        ? 'D’après nos derniers rachats de ' + choix.modele.modele + ', état « ' + libelleEtat(choix.etat).toLowerCase() + ' ».'
+        : 'Fourchette large pour cette gamme : le prix exact dépend du modèle. Demandez une estimation précise.';
+    }
+  }
+
+  selCat.addEventListener('change', surCategorie);
+  champModele.addEventListener('input', surModele);
+  btnPasTrouve.addEventListener('click', function () { montrerGammes(); listeGammes.querySelector('input') && listeGammes.querySelector('input').focus(); });
+  listeGammes.addEventListener('change', function (e) {
+    choix.gamme = gammesDeLaCategorie()[parseInt(e.target.value, 10)] || null;
+    if (choix.gamme) choix.modele = null;
+    majResultat();
+  });
+  etatsEl.addEventListener('change', function (e) { choix.etat = e.target.value; majResultat(); });
+
+  /* ---------- Demande d'estimation précise ---------- */
+  function message(texte, ok) {
+    msg.textContent = texte; msg.className = 'message ' + (ok ? 'ok' : 'erreur'); msg.hidden = false;
+  }
+
+  document.getElementById('est-demande').addEventListener('click', function () {
+    form.reset();
+    msg.hidden = true;
+    btnEnvoyer.hidden = false; btnEnvoyer.disabled = false;
+    var cat = selCat.value && selCat.value !== '__autre' ? selCat.value : '';
+    document.getElementById('est-f-categorie').value = cat;
+    document.getElementById('est-f-modele').value = choix.modele ? choix.modele.modele : champModele.value.trim();
+    document.getElementById('est-f-etat').value = choix.etat || '';
+    document.getElementById('est-fourchette').value = resultat.hidden ? '' : prixEl.textContent;
+    dlg.showModal();
+    var vide = [].filter.call(form.querySelectorAll('#est-f-categorie, #est-f-modele, [name=nom]'), function (i) { return !i.value; })[0];
+    (vide || form.querySelector('[name=description]')).focus();
+  });
+  dlg.querySelector('[data-fermer]').addEventListener('click', function () { dlg.close(); });
+  dlg.addEventListener('click', function (e) { if (e.target === dlg) dlg.close(); });
+
+  form.addEventListener('submit', function (e) {
+    e.preventDefault();
+    var d = new FormData(form);
+    if (!String(d.get('categorie') || '').trim() || !String(d.get('modele') || '').trim()) {
+      return message('Indiquez le type de matériel et son modèle.', false);
+    }
+    if (!String(d.get('nom') || '').trim() || String(d.get('telephone') || '').replace(/\D/g, '').length < 9) {
+      return message('Merci d’indiquer votre nom et un numéro de téléphone valide.', false);
+    }
+    var photo = d.get('photo');
+    if (photo && photo.size > 8 * 1024 * 1024) return message('La photo dépasse 8 Mo. Choisissez-en une plus légère.', false);
+    if (!d.get('accord')) return message('Merci de cocher la case d’accord pour que l’on puisse vous répondre.', false);
+
+    btnEnvoyer.disabled = true; btnEnvoyer.textContent = 'Envoi…';
+    fetch(form.action, { method: 'POST', body: d, headers: { Accept: 'application/json' } })
+      .then(function (r) { return r.json().catch(function () { return { ok: false }; }); })
+      .then(function (rep) {
+        if (rep.ok) { message(rep.message || 'C’est envoyé ! On vous répond très vite.', true); btnEnvoyer.hidden = true; }
+        else message(rep.message || 'L’envoi n’a pas fonctionné. Appelez-nous ou passez en boutique.', false);
+      })
+      .catch(function () { message('Pas de connexion. Réessayez dans un instant.', false); })
+      .then(function () { btnEnvoyer.disabled = false; btnEnvoyer.textContent = 'Envoyer ma demande'; });
+  });
+
+  /* ---------- Chargement ---------- */
+  fetch('data/reprise.json', { cache: 'no-cache' })
+    .then(function (r) { if (!r.ok) throw new Error(r.status); return r.json(); })
+    .then(function (data) {
+      donnees = { etats: data.etats || [], modeles: data.modeles || [], gammes: data.gammes || [] };
+      if (data.exemple) document.getElementById('avert-reprise').hidden = false;
+      remplirCategories();
+      remplirEtats();
+    })
+    .catch(function () {
+      selCat.closest('.est-etape').hidden = true;
+      var p = document.createElement('p');
+      p.className = 'est-aide';
+      p.textContent = 'L’estimation en ligne est indisponible pour le moment. Demandez une estimation précise : on vous répond vite.';
+      selCat.closest('.est-etape').after(p);
+    });
+})();

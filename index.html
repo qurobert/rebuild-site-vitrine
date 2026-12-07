@@ -139,10 +139,43 @@
         <li><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#1F5135" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12l5 5L20 7"/></svg>Pensez à votre pièce d'identité (obligatoire pour tout rachat)</li>
       </ul>
     </div>
-    <div class="encart">
-      <p class="surtitre">Bientôt</p>
-      <p style="margin:0;font-size:17px;line-height:1.55">L'estimation de reprise en ligne arrive : trois questions, une fourchette de prix tout de suite, déduite de la pièce que vous choisissez.</p>
-      <a class="btn btn-plein" style="margin-top:20px" href="#acces">Passer en boutique</a>
+    <div class="encart estimateur" id="estimateur">
+      <p class="surtitre">Estimation en ligne</p>
+      <h3 class="est-titre">Combien vaut votre matériel ?</h3>
+      <p class="avertissement" id="avert-reprise" hidden>Aperçu : prix d'exemple, les vraies estimations arrivent à l'ouverture.</p>
+
+      <div class="est-etape">
+        <label class="est-label" for="est-cat"><span class="est-num">1</span>Type de matériel</label>
+        <select id="est-cat" class="est-champ"><option value="">Choisir…</option></select>
+      </div>
+
+      <div class="est-etape" id="est-bloc-modele" hidden>
+        <label class="est-label" for="est-modele"><span class="est-num">2</span>Modèle</label>
+        <input id="est-modele" class="est-champ" list="est-modeles" autocomplete="off" placeholder="Tapez le modèle, ex. RTX 3060">
+        <datalist id="est-modeles"></datalist>
+        <p class="est-aide" id="est-aide-modele"></p>
+        <button class="est-lien" type="button" id="est-pas-trouve">Je ne trouve pas mon modèle</button>
+        <fieldset class="est-gammes" id="est-gammes" hidden>
+          <legend class="est-aide">Choisissez la gamme la plus proche :</legend>
+          <div id="est-liste-gammes"></div>
+        </fieldset>
+      </div>
+
+      <fieldset class="est-etape" id="est-bloc-etat" hidden>
+        <legend class="est-label"><span class="est-num">3</span>État</legend>
+        <div class="est-etats" id="est-etats"></div>
+      </fieldset>
+
+      <div class="est-resultat" id="est-resultat" aria-live="polite" hidden>
+        <p class="est-prix" id="est-prix"></p>
+        <p class="est-aide" id="est-precision"></p>
+      </div>
+
+      <div class="est-actions">
+        <button class="btn btn-plein" type="button" id="est-demande">Recevoir une estimation précise</button>
+        <a class="btn btn-contour" href="#acces">Passer en boutique</a>
+      </div>
+      <p class="est-note">Prix indicatif, confirmé après test devant vous en boutique. Pièce d'identité obligatoire pour tout rachat.</p>
     </div>
   </div>
 </section>
@@ -245,6 +278,51 @@
         <button class="lien-retour" type="button" id="btn-retour">Retour au passeport</button>
       </form>
     </div>
+  </div>
+</dialog>
+<dialog id="dlg-estimation" aria-labelledby="estimation-titre">
+  <div class="dlg">
+    <button class="fermer" type="button" data-fermer aria-label="Fermer">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>
+    </button>
+    <p class="surtitre">Estimation précise · gratuite</p>
+    <h2 id="estimation-titre">On regarde votre matériel et on vous répond</h2>
+    <p class="note" style="margin-top:6px">Réponse par téléphone ou par mail, en général sous 24 h ouvrées.</p>
+    <form class="formulaire" id="form-estimation" action="estimer.php" method="post" enctype="multipart/form-data" novalidate>
+      <div class="piege" aria-hidden="true"><label>Ne pas remplir <input type="text" name="site_web" tabindex="-1" autocomplete="off"></label></div>
+      <input type="hidden" name="fourchette" id="est-fourchette">
+      <label>Type de matériel
+        <input type="text" name="categorie" id="est-f-categorie" maxlength="60" required>
+      </label>
+      <label>Marque et modèle
+        <input type="text" name="modele" id="est-f-modele" maxlength="120" required placeholder="Ex. Asus TUF RTX 3060 OC 12 Go">
+      </label>
+      <label>État
+        <select name="etat" id="est-f-etat" class="champ-dlg">
+          <option value="">Je ne sais pas</option>
+        </select>
+      </label>
+      <label>Précisions (facultatif)
+        <textarea name="description" maxlength="1000" rows="3" placeholder="Accessoires, boîte, défauts connus, année d'achat…"></textarea>
+      </label>
+      <label>Photo (facultatif, 8 Mo maximum)
+        <input type="file" name="photo" accept="image/jpeg,image/png,image/webp,image/heic,image/heif">
+      </label>
+      <label>Nom et prénom
+        <input type="text" name="nom" autocomplete="name" required maxlength="80">
+      </label>
+      <label>Téléphone
+        <input type="tel" name="telephone" autocomplete="tel" required maxlength="20" inputmode="tel">
+      </label>
+      <label>E-mail (facultatif, pour recevoir la réponse par écrit)
+        <input type="email" name="email" autocomplete="email" maxlength="120">
+      </label>
+      <label class="case"><input type="checkbox" name="accord" value="1" required>
+        <span>J'accepte que Rebuild Info.C utilise ces informations et la photo pour estimer mon matériel. Elles sont effacées après 30 jours (<a href="confidentialite.html">en savoir plus</a>).</span>
+      </label>
+      <div id="est-message" class="message" role="status" hidden></div>
+      <button class="btn btn-clair" type="submit" id="est-envoyer">Envoyer ma demande</button>
+    </form>
   </div>
 </dialog>
 </body>
