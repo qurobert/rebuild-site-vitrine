@@ -1,0 +1,164 @@
+/* Rebuild Info.C : site vitrine V0
+   Charte : vert #1F5135, papier #F2F0EA, Montserrat (titres) + Inter (texte).
+   Polices hébergées sur le site (pas d'appel à Google Fonts : plus simple pour le RGPD). */
+
+@font-face{font-family:Inter;font-weight:400;font-display:swap;src:url(../fonts/inter-latin-400-normal.woff2) format("woff2")}
+@font-face{font-family:Inter;font-weight:500;font-display:swap;src:url(../fonts/inter-latin-500-normal.woff2) format("woff2")}
+@font-face{font-family:Inter;font-weight:600;font-display:swap;src:url(../fonts/inter-latin-600-normal.woff2) format("woff2")}
+@font-face{font-family:Montserrat;font-weight:600;font-display:swap;src:url(../fonts/montserrat-latin-600-normal.woff2) format("woff2")}
+@font-face{font-family:Montserrat;font-weight:700;font-display:swap;src:url(../fonts/montserrat-latin-700-normal.woff2) format("woff2")}
+@font-face{font-family:Montserrat;font-weight:800;font-display:swap;src:url(../fonts/montserrat-latin-800-normal.woff2) format("woff2")}
+
+:root{
+  --vert:#1F5135; --vert-fonce:#163D28; --vert-pale:#E2EBE4; --vert-texte-clair:#BFDCC8;
+  --papier:#F2F0EA; --carte:#FBFAF7; --blanc:#FFFFFF;
+  --encre:#18201B; --gris:#4A554E; --trait:#D9D6CC; --trait-fort:#B5B1A5;
+  --alerte:#8A4B08; --alerte-pale:#FBEFD9;
+  --titre:Montserrat,system-ui,sans-serif; --texte:Inter,system-ui,sans-serif;
+  --rayon:10px; --max:1200px;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--papier);color:var(--encre);font-family:var(--texte);font-size:16px;line-height:1.5}
+img{max-width:100%;height:auto}
+a{color:var(--vert)} a:hover{color:var(--vert-fonce)}
+:focus-visible{outline:3px solid var(--vert);outline-offset:2px}
+.sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
+.conteneur{max-width:var(--max);margin:0 auto;padding-left:24px;padding-right:24px}
+h1,h2,h3{font-family:var(--titre);font-weight:800;letter-spacing:-0.01em;margin:0}
+.surtitre{margin:0 0 10px;font-family:var(--titre);font-weight:600;font-size:13px;letter-spacing:.22em;text-transform:uppercase;color:var(--vert)}
+.h2{font-size:clamp(26px,4vw,34px);line-height:1.15}
+.muet{color:var(--gris)}
+
+/* Boutons */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:48px;padding:0 22px;border-radius:var(--rayon);font:600 15px/1 var(--texte);text-decoration:none;cursor:pointer;border:1.5px solid var(--vert)}
+.btn-plein{background:var(--vert);color:var(--blanc)} .btn-plein:hover{background:var(--vert-fonce);color:var(--blanc)}
+.btn-contour{background:transparent;color:var(--vert)} .btn-contour:hover{background:var(--vert-pale)}
+.btn-clair{background:var(--papier);color:var(--vert);border-color:var(--papier);font-weight:700}
+.btn-clair:hover{background:var(--blanc)}
+.btn[disabled]{opacity:.55;cursor:not-allowed}
+.btn-grand{min-height:54px;padding:0 26px;font-size:16px}
+
+/* Bandeau + en-tête */
+.bandeau{background:var(--vert);color:var(--papier);font-size:13px}
+.bandeau .conteneur{display:flex;flex-wrap:wrap;gap:6px 24px;justify-content:space-between;align-items:center;padding-top:8px;padding-bottom:8px}
+.bandeau strong{font-family:var(--titre);font-weight:700;letter-spacing:.12em;text-transform:uppercase;font-size:12px}
+.bandeau a{color:var(--papier)}
+.entete{border-bottom:1px solid var(--trait);background:var(--papier);position:sticky;top:0;z-index:20}
+.entete .conteneur{display:flex;flex-wrap:wrap;gap:12px 32px;align-items:center;justify-content:space-between;padding-top:12px;padding-bottom:12px}
+.logo{display:flex;align-items:center;gap:12px;text-decoration:none;color:var(--encre)}
+.logo img{height:52px;width:auto;display:block}
+.logo-texte{font-family:var(--titre);font-weight:800;font-size:20px;line-height:1;letter-spacing:.02em}
+.logo-texte span{display:block;color:var(--vert);font-size:22px}
+.nav{display:flex;flex-wrap:wrap;gap:4px 24px;font-weight:500;font-size:15px}
+.nav a{color:var(--encre);text-decoration:none;padding:10px 0}
+.nav a:hover{color:var(--vert);text-decoration:underline;text-underline-offset:6px}
+
+/* Accueil */
+.hero{position:relative;overflow:hidden}
+.hero-circuit{position:absolute;right:-20px;top:0;opacity:.5;pointer-events:none}
+.hero .conteneur{position:relative;display:flex;flex-wrap:wrap;gap:40px;align-items:center;padding-top:64px;padding-bottom:48px}
+.hero-texte{flex:999 1 520px;min-width:0}
+.hero h1{font-size:clamp(36px,6vw,56px);line-height:1.05;letter-spacing:-.015em}
+.hero h1 em{font-style:normal;color:var(--vert)}
+.hero-intro{margin:20px 0 0;font-size:19px;line-height:1.55;color:var(--gris);max-width:600px}
+.actions{display:flex;flex-wrap:wrap;gap:12px;margin-top:30px}
+.atouts{flex:1 1 300px;list-style:none;margin:0;padding:26px;background:var(--carte);border:1px solid var(--trait);border-radius:16px;display:flex;flex-direction:column;gap:18px}
+.atouts li{display:flex;gap:14px;align-items:flex-start}
+.atouts svg{flex:none;margin-top:1px}
+.atouts p{margin:0} .atouts p+p{font-size:14px;color:var(--gris);margin-top:2px}
+.atouts .fort{font-weight:600}
+
+/* Stock */
+.stock-tete{display:flex;flex-wrap:wrap;gap:8px 24px;align-items:baseline;justify-content:space-between;margin-bottom:16px}
+.filtres{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-bottom:20px}
+.filtres-label{font-weight:600;font-size:15px;margin-right:4px}
+.puce{min-height:44px;padding:0 18px;border-radius:999px;font:500 15px var(--texte);border:1.5px solid var(--trait-fort);background:var(--carte);color:var(--encre);cursor:pointer}
+.puce[aria-pressed="true"]{background:var(--vert);border-color:var(--vert);color:var(--blanc)}
+.grille{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:16px;padding-bottom:64px}
+.carte-piece{background:var(--blanc);border:1px solid var(--trait);border-radius:14px;padding:14px;display:flex;flex-direction:column}
+.photo{height:150px;border-radius:var(--rayon);background:#E9E6DE;display:flex;align-items:center;justify-content:center;font-size:12px;color:var(--gris);overflow:hidden}
+.photo img{width:100%;height:100%;object-fit:cover}
+.etiquettes{display:flex;gap:6px;flex-wrap:wrap;margin-top:12px}
+.etiquette{font-size:12px;font-weight:600;padding:3px 9px;border-radius:999px;background:var(--vert-pale);color:var(--vert)}
+.etiquette.plein{background:var(--vert);color:var(--blanc)}
+.etiquette.reserve{background:var(--alerte-pale);color:var(--alerte)}
+.carte-piece h3{font-family:var(--texte);font-weight:600;font-size:16px;line-height:1.3;margin:10px 0 4px;letter-spacing:0}
+.carte-piece .detail{margin:0;font-size:13px;color:var(--gris);line-height:1.45}
+.carte-piece .ideal{margin:8px 0 0;font-size:13px;color:var(--vert);font-weight:500}
+.prix{font-family:var(--titre);font-size:26px;font-weight:800;margin-top:auto;padding-top:14px}
+.carte-piece .btn{margin-top:12px;width:100%;min-height:44px;font-size:14px}
+.vide{grid-column:1/-1;padding:32px;text-align:center;background:var(--carte);border:1px dashed var(--trait-fort);border-radius:14px}
+.avertissement{font-size:13px;color:var(--alerte);background:var(--alerte-pale);border-radius:8px;padding:8px 12px;display:inline-block;margin:0 0 16px}
+
+/* Sections */
+.bloc-clair{background:var(--carte);border-top:1px solid var(--trait);border-bottom:1px solid var(--trait)}
+.section{padding-top:56px;padding-bottom:56px}
+.trois{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:20px;margin-top:28px}
+.metier{padding:24px;border:1px solid var(--trait);border-radius:14px;background:var(--blanc)}
+.metier .num{margin:0;font-family:var(--titre);font-weight:800;font-size:13px;letter-spacing:.18em;color:var(--vert)}
+.metier p{margin:10px 0 0;font-size:15px;line-height:1.55;color:var(--gris)}
+.deux{display:flex;flex-wrap:wrap;gap:40px;align-items:flex-start}
+.deux>*{flex:1 1 380px;min-width:0}
+.liste-coches{list-style:none;padding:0;margin:20px 0 0;display:flex;flex-direction:column;gap:12px}
+.liste-coches li{display:flex;gap:10px;align-items:flex-start}
+.liste-coches svg{flex:none;margin-top:3px}
+.encart{background:var(--carte);border:1.5px solid var(--vert);border-radius:16px;padding:26px}
+.infos{margin:24px 0 0;display:grid;grid-template-columns:110px 1fr;gap:10px 16px;font-size:15px}
+.infos dt{font-weight:600} .infos dd{margin:0}
+.a-completer{background:var(--alerte-pale);color:var(--alerte);padding:0 4px;border-radius:4px}
+
+/* Pied */
+.pied{background:var(--vert);color:#DCE8DF;font-size:14px;margin-top:48px}
+.pied-vague{display:block;width:100%;height:48px;margin-top:-47px}
+.pied .conteneur{display:flex;flex-wrap:wrap;gap:32px;justify-content:space-between;align-items:flex-start;padding-top:28px;padding-bottom:24px}
+.pied a{color:#FFFFFF}
+.pied .col{display:flex;flex-direction:column;gap:6px}
+.pied-bas{border-top:1px solid #3C6A50}
+.pied-bas p{margin:0 auto;max-width:var(--max);padding:14px 24px;font-size:12px;color:var(--vert-texte-clair)}
+
+/* Fenêtre passeport / réservation */
+dialog{border:0;padding:0;border-radius:18px;max-width:560px;width:calc(100% - 24px);max-height:calc(100dvh - 24px);background:var(--vert);color:var(--papier)}
+dialog::backdrop{background:rgba(24,32,27,.55)}
+.dlg{padding:28px;position:relative}
+.fermer{position:absolute;right:14px;top:14px;width:44px;height:44px;border-radius:50%;border:0;background:var(--vert-fonce);color:var(--papier);cursor:pointer;display:flex;align-items:center;justify-content:center}
+.dlg .surtitre{color:var(--vert-texte-clair);font-size:12px;letter-spacing:.18em}
+.dlg h2{font-size:24px;line-height:1.2;margin:8px 50px 4px 0}
+.mono{font-family:ui-monospace,"SFMono-Regular",Menlo,Consolas,monospace;font-size:13px;color:var(--vert-texte-clair)}
+.frise{list-style:none;margin:20px 0 0;padding:0 0 0 4px;display:flex;flex-direction:column;gap:14px;border-left:1.5px solid #4E7A5F}
+.frise li{display:flex;gap:12px;margin-left:-10px}
+.frise .point{flex:none;width:11px;height:11px;margin-top:4px;border-radius:50%;background:var(--vert);border:2px solid var(--papier)}
+.frise p{margin:0} .frise p+p{font-size:14px;line-height:1.45;margin-top:2px}
+.dlg-encart{margin-top:20px;padding:14px 16px;border-radius:var(--rayon);background:var(--vert-fonce);font-size:14px;line-height:1.55}
+.dlg-encart p{margin:0} .dlg-encart p+p{margin-top:6px}
+.dlg-prix{display:flex;justify-content:space-between;align-items:baseline;margin-top:20px}
+.dlg-prix strong{font-family:var(--titre);font-size:30px;font-weight:800}
+.dlg .btn{width:100%;margin-top:16px}
+.dlg .note{margin:12px 0 0;font-size:12px;line-height:1.5;color:var(--vert-texte-clair)}
+.formulaire{display:flex;flex-direction:column;gap:14px;margin-top:18px}
+.formulaire label{font-size:14px;font-weight:600;display:flex;flex-direction:column;gap:6px}
+.formulaire input[type=text],.formulaire input[type=tel],.formulaire input[type=email]{min-height:48px;border:1.5px solid var(--trait-fort);border-radius:var(--rayon);padding:0 14px;font:400 16px var(--texte);background:var(--blanc);color:var(--encre)}
+.formulaire .case{flex-direction:row;align-items:flex-start;gap:10px;font-weight:400;font-size:13px;line-height:1.45}
+.formulaire .case input{width:20px;height:20px;flex:none;accent-color:var(--papier);margin-top:1px}
+.formulaire .case a{color:var(--papier)}
+.piege{position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden}
+.message{padding:12px 14px;border-radius:var(--rayon);font-size:14px;line-height:1.5}
+.message.ok{background:var(--papier);color:var(--vert)}
+.message.erreur{background:#F6DCDC;color:#7A1F1F}
+.lien-retour{background:none;border:0;color:var(--vert-texte-clair);font:500 14px var(--texte);cursor:pointer;padding:8px 0;text-decoration:underline}
+
+/* Pages légales */
+.page-texte{max-width:760px;padding-top:48px;padding-bottom:48px}
+.page-texte h1{font-size:34px;margin-bottom:24px}
+.page-texte h2{font-size:20px;margin:28px 0 8px}
+
+@media (max-width:640px){
+  .entete{position:static}
+  .logo img{height:44px}
+  .entete .btn{display:none}
+  .nav{gap:0 18px}
+  .hero .conteneur{padding-top:40px}
+  .infos{grid-template-columns:1fr;gap:2px 0}
+  .infos dd{margin-bottom:10px}
+}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}

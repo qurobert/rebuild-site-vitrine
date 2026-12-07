@@ -1,0 +1,27 @@
+# Hostinger (Apache / LiteSpeed)
+Options -Indexes
+DirectoryIndex index.html
+
+<IfModule mod_headers.c>
+  Header always set X-Content-Type-Options "nosniff"
+  Header always set X-Frame-Options "SAMEORIGIN"
+  Header always set Referrer-Policy "strict-origin-when-cross-origin"
+  Header always set Permissions-Policy "camera=(), microphone=(), geolocation=()"
+  <FilesMatch "\.(woff2|png|jpg|jpeg|webp|svg)$">
+    Header set Cache-Control "public, max-age=2592000"
+  </FilesMatch>
+  <FilesMatch "\.(json|html|css|js)$">
+    Header set Cache-Control "no-cache"
+  </FilesMatch>
+</IfModule>
+
+# Fichiers du dépôt à ne pas servir
+<FilesMatch "^(README\.md|\.gitignore|LICENCE.*)$">
+  Require all denied
+</FilesMatch>
+RedirectMatch 404 /\.git
+
+# HTTPS obligatoire (à activer une fois le certificat SSL actif dans hPanel)
+# RewriteEngine On
+# RewriteCond %{HTTPS} off
+# RewriteRule ^ https://%{HTTP_HOST}%{REQUEST_URI} [L,R=301]
