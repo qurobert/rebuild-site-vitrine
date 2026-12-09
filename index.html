@@ -60,7 +60,7 @@
     <div class="hero-texte">
       <p class="surtitre">Réparation · Reconditionnement · Conseil</p>
       <h1>Chaque pièce a son <em>passeport</em>.</h1>
-      <p class="hero-intro">La boutique informatique de Montbrison. Le stock est en ligne, avec l'historique de chaque pièce : ce qu'on a testé, changé et garanti. Vous réservez 48 h, vous payez en boutique.</p>
+      <p class="hero-intro">La boutique informatique de Montbrison. Le stock est en ligne, avec l'historique de chaque pièce : ce qu'on a testé, changé et garanti. <span id="txt-reserver">Vous réservez 48 h, vous payez en boutique.</span></p>
       <div class="actions">
         <a class="btn btn-plein btn-grand" href="#stock">Voir le stock</a>
         <a class="btn btn-contour btn-grand" href="#rachat">Revendre mon matériel</a>
@@ -210,7 +210,7 @@
         <a class="btn btn-contour lien-plan" href="https://www.google.com/maps/search/?api=1&amp;query=8%20rue%20de%20Notre-Dame%2C%2042600%20Montbrison" data-adresse="8 rue de Notre-Dame, 42600 Montbrison" target="_blank" rel="noopener">Ouvrir le plan</a>
       </div>
     </div>
-    <div class="encart" style="background:var(--blanc)">
+    <div class="encart" style="background:var(--blanc)" id="encart-reserver">
       <p class="surtitre">Comment réserver</p>
       <ol style="margin:0;padding-left:20px;display:flex;flex-direction:column;gap:10px;line-height:1.5">
         <li>Choisissez une pièce dans le stock et ouvrez son passeport.</li>
@@ -261,8 +261,9 @@
         <p><strong>Tests :</strong> <span data-champ="tests"></span></p>
         <p><strong>Garantie :</strong> <span data-champ="garantie"></span></p>
       </div>
-      <div class="dlg-prix"><span>Prix en boutique</span><strong data-champ="prixTxt"></strong></div>
+      <div class="dlg-prix"><span id="txt-prix">Prix en boutique</span><strong data-champ="prixTxt"></strong></div>
       <button class="btn btn-clair" type="button" id="btn-reserver">Réserver 48 h</button>
+      <a class="btn btn-clair" id="btn-acheter" target="_blank" rel="noopener" hidden>Acheter sur Leboncoin</a>
       <p class="note" id="note-reserve">Réservation gratuite, paiement et retrait en boutique. Le QR code de l'étiquette en magasin ouvre cette même fiche.</p>
     </div>
 

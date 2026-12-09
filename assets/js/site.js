@@ -5,7 +5,9 @@
 (function () {
   'use strict';
 
+  var REF = /^(RIC|RB|PREPA)-/; // références publiques (lien direct / QR code de l'étiquette)
   var stock = [];
+  var achatLeboncoin = false; // vitrine provisoire : achat via l'annonce Leboncoin, pas de réservation
   var usage = 'tous';
   var courant = null;
 
@@ -98,9 +100,23 @@
     });
     var reservable = a.statut === 'disponible';
     var btn = document.getElementById('btn-reserver');
+    var acheter = document.getElementById('btn-acheter');
+    var note = document.getElementById('note-reserve');
+    var lien = /^https:\/\/(www\.)?leboncoin\.fr\//.test(a.lien_achat || '') ? a.lien_achat : '';
+    if (achatLeboncoin) {
+      btn.hidden = true;
+      acheter.hidden = !lien;
+      if (lien) acheter.href = lien;
+      note.textContent = lien
+        ? 'Achat et paiement sécurisés via Leboncoin, remise en main propre ou envoi.'
+        : 'Bientôt en vente. Le QR code de l’étiquette en magasin ouvre cette même fiche.';
+      return;
+    }
+    btn.hidden = false;
+    acheter.hidden = true;
     btn.disabled = !reservable;
     btn.textContent = reservable ? 'Réserver 48 h' : 'Déjà réservé';
-    document.getElementById('note-reserve').textContent = reservable
+    note.textContent = reservable
       ? 'Réservation gratuite, paiement et retrait en boutique. Le QR code de l’étiquette en magasin ouvre cette même fiche.'
       : 'Cette pièce est réservée par un autre client. Elle revient en vente si elle n’est pas retirée sous 48 h.';
   }
@@ -122,7 +138,7 @@
   function fermer() { if (fiche.open) fiche.close(); }
 
   fiche.addEventListener('close', function () {
-    if (/^#RIC-/i.test(location.hash)) history.replaceState(null, '', location.pathname + location.search);
+    if (REF.test(decodeURIComponent(location.hash.slice(1)).toUpperCase())) history.replaceState(null, '', location.pathname + location.search);
     if (dernierDeclencheur) dernierDeclencheur.focus();
   });
   fiche.addEventListener('click', function (e) { if (e.target === fiche) fermer(); });
@@ -173,7 +189,7 @@
   /* ---------- Chargement ---------- */
   function depuisLeLien() {
     var ref = decodeURIComponent(location.hash.slice(1)).toUpperCase();
-    if (!/^RIC-/.test(ref)) return;
+    if (!REF.test(ref)) return;
     var a = stock.filter(function (x) { return x.ref.toUpperCase() === ref && x.statut !== 'vendu'; })[0];
     if (a) ouvrir(a);
   }
@@ -182,6 +198,15 @@
     .then(function (r) { if (!r.ok) throw new Error(r.status); return r.json(); })
     .then(function (data) {
       stock = data.articles || [];
+      achatLeboncoin = data.achat === 'leboncoin';
+      if (achatLeboncoin) {
+        var intro = document.getElementById('txt-reserver');
+        if (intro) intro.textContent = 'Chaque machine est en vente sur Leboncoin : achat sécurisé, en main propre ou envoi.';
+        var encart = document.getElementById('encart-reserver');
+        if (encart) encart.hidden = true;
+        var prix = document.getElementById('txt-prix');
+        if (prix) prix.textContent = 'Prix';
+      }
       if (data.exemple) document.getElementById('avert-exemple').hidden = false;
       afficher();
       depuisLeLien();
